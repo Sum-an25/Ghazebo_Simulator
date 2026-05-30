@@ -1,0 +1,17 @@
+vehicles:
+  - id: custom_quad
+    name: Custom Quad
+    autopilot: ArduPilot
+    vehicle: ArduCopter
+    frame: gazebo-custom_quad
+    model: models/custom_quad/model.sdf
+    params: params/custom_quad.parm
+    status: draft
+  - id: gazebo_iris
+    name: Gazebo Iris
+    autopilot: ArduPilot
+    vehicle: ArduCopter
+    frame: gazebo-iris
+    model: model://iris_with_ardupilot
+    params: null
+    status: upstream-test

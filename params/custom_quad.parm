@@ -1,0 +1,6 @@
+# Placeholder ArduPilot parameter file for the custom quad.
+# TODO: Populate after model dynamics, motor layout, and sensor configuration are finalized.
+
+FRAME_CLASS 1
+FRAME_TYPE 1
+

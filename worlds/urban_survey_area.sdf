@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<sdf version="1.10">
+  <world name="urban_survey_area">
+    <gravity>0 0 -9.80665</gravity>
+    <physics name="1ms" type="ignored"><max_step_size>0.001</max_step_size><real_time_factor>1.0</real_time_factor></physics>
+    <scene><ambient>0.52 0.52 0.52 1</ambient><background>0.73 0.79 0.86 1</background><shadows>true</shadows></scene>
+    <include><uri>model://sun</uri></include>
+    <light name="urban_key_light" type="directional"><pose>0 0 12 0.6 0.2 0.5</pose><diffuse>0.88 0.84 0.76 1</diffuse><specular>0.2 0.2 0.2 1</specular><direction>-0.45 0.2 -0.86</direction></light>
+    <include><uri>model://ground_plane</uri></include>
+    <include><name>custom_quad</name><uri>model://custom_quad</uri><pose>-7 -7 0.25 0 0 0</pose></include>
+
+    <model name="roads">
+      <static>true</static>
+      <link name="roads">
+        <visual name="main_road"><pose>0 -1 0.012 0 0 0</pose><geometry><box><size>18 2.2 0.024</size></box></geometry><material><ambient>0.09 0.09 0.095 1</ambient><diffuse>0.09 0.09 0.095 1</diffuse></material></visual>
+        <visual name="cross_road"><pose>1 0 0.014 0 0 0</pose><geometry><box><size>2.2 16 0.024</size></box></geometry><material><ambient>0.09 0.09 0.095 1</ambient><diffuse>0.09 0.09 0.095 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="simple_buildings">
+      <static>true</static>
+      <link name="buildings">
+        <visual name="building_a"><pose>-4 4 1.2 0 0 0</pose><geometry><box><size>2.5 2.0 2.4</size></box></geometry><material><ambient>0.52 0.56 0.6 1</ambient><diffuse>0.52 0.56 0.6 1</diffuse></material></visual>
+        <collision name="building_a_collision"><pose>-4 4 1.2 0 0 0</pose><geometry><box><size>2.5 2.0 2.4</size></box></geometry></collision>
+        <visual name="building_b"><pose>5 4 1.8 0 0 0</pose><geometry><box><size>2.0 3.0 3.6</size></box></geometry><material><ambient>0.46 0.48 0.52 1</ambient><diffuse>0.46 0.48 0.52 1</diffuse></material></visual>
+        <collision name="building_b_collision"><pose>5 4 1.8 0 0 0</pose><geometry><box><size>2.0 3.0 3.6</size></box></geometry></collision>
+        <visual name="building_c"><pose>-5 -5 1.5 0 0 0</pose><geometry><box><size>3.0 2.0 3.0</size></box></geometry><material><ambient>0.58 0.53 0.46 1</ambient><diffuse>0.58 0.53 0.46 1</diffuse></material></visual>
+        <collision name="building_c_collision"><pose>-5 -5 1.5 0 0 0</pose><geometry><box><size>3.0 2.0 3.0</size></box></geometry></collision>
+      </link>
+    </model>
+
+    <model name="survey_target_zone">
+      <static>true</static>
+      <pose>4 -5 0 0 0 0</pose>
+      <link name="target"><visual name="visual"><pose>0 0 0.02 0 0 0</pose><geometry><box><size>2.8 2.8 0.04</size></box></geometry><material><ambient>0.08 0.45 0.35 1</ambient><diffuse>0.08 0.45 0.35 1</diffuse></material></visual></link>
+    </model>
+
+    <model name="rooftop_inspection_area">
+      <static>true</static>
+      <pose>5 4 3.63 0 0 0</pose>
+      <link name="roof"><visual name="inspection_patch"><pose>0 0 0.02 0 0 0</pose><geometry><box><size>1.2 1.2 0.04</size></box></geometry><material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.9 0.75 0.1 1</diffuse></material></visual></link>
+    </model>
+  </world>
+</sdf>

@@ -1,0 +1,15 @@
+network:
+  qgroundcontrol:
+    default_ip: 127.0.0.1
+    default_port: 14550
+    description: Local or LAN QGroundControl MAVLink UDP endpoint.
+  herelink:
+    default_ip: null
+    default_port: 14550
+    description: Enter the actual Herelink IP on the same reachable Wi-Fi subnet before launch.
+  backend:
+    host: 127.0.0.1
+    port: 8000
+  frontend:
+    host: 127.0.0.1
+    port: 5173

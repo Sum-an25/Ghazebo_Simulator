@@ -1,0 +1,20 @@
+# Example simulator configuration.
+# Copy to config/simulator.yaml for local use.
+
+vehicle:
+  type: ArduCopter
+  frame: quad
+  params: params/custom_quad.parm
+
+gazebo:
+  world: worlds/training_field.sdf
+  model_path: models
+  model_name: custom_quad
+
+mavlink:
+  qgroundcontrol_udp: 127.0.0.1:14550
+  herelink_udp: null
+  backend_udp: 0.0.0.0:14560
+
+runtime:
+  logs_dir: logs

@@ -1,0 +1,31 @@
+worlds:
+  - id: training_field
+    name: Training Field
+    path: worlds/training_field.sdf
+    description: Open training world for takeoff, waypoint, and landing exercises.
+    status: draft
+  - id: runway_test
+    name: Runway Test
+    path: worlds/runway_test.sdf
+    description: Runway operations world with takeoff and landing zones.
+    status: draft
+  - id: obstacle_course
+    name: Obstacle Course
+    path: worlds/obstacle_course.sdf
+    description: Gates, poles, obstacle boxes, and a clear landing zone.
+    status: draft
+  - id: urban_survey_area
+    name: Urban Survey Area
+    path: worlds/urban_survey_area.sdf
+    description: Lightweight urban survey world with roads, buildings, and inspection targets.
+    status: draft
+  - id: gps_challenge_area
+    name: GPS Challenge Area
+    path: worlds/gps_challenge_area.sdf
+    description: GPS caution training world with tall buildings and safe landing area.
+    status: draft
+  - id: iris_runway
+    name: Iris Runway
+    path: worlds/iris_runway.sdf
+    description: Iris integration test runway world.
+    status: upstream-test

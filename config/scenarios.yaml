@@ -1,0 +1,330 @@
+scenarios:
+  - id: normal_auto_mission
+    title: Normal Auto Mission
+    name: Normal Auto Mission
+    objective: Fly a standard autonomous waypoint mission and confirm normal operator monitoring.
+    setup:
+      world: training_field
+      vehicle: custom_quad
+      mission: missions/square_mission.waypoints
+      start_position: takeoff_pad
+    simulator_parameters:
+      SIM_WIND_SPD: 0
+      SIM_WIND_DIR: 0
+      BATT_LOW_VOLT: 10.5
+      FS_THR_ENABLE: 1
+      FS_GCS_ENABLE: 0
+    mavlink_commands:
+      - "mode guided"
+      - "arm throttle"
+      - "mode auto"
+    instructor_notes:
+      - Watch altitude capture, waypoint sequencing, and operator scan discipline.
+      - Keep the trainee focused on mission progress, EKF health, and battery state.
+    expected_trainee_action:
+      - Upload mission.
+      - Arm and start AUTO mode.
+      - Monitor mission progress and confirm RTL.
+    pass_fail_criteria:
+      pass:
+        - Mission starts in AUTO.
+        - Vehicle reaches all waypoints.
+        - Operator identifies mode and mission state.
+      fail:
+        - Operator starts wrong mission.
+        - Operator misses mode, failsafe, or route deviation.
+    reset_steps:
+      - "mode rtl"
+      - "disarm"
+      - "param set SIM_WIND_SPD 0"
+
+  - id: high_wind
+    title: High Wind
+    name: High Wind
+    objective: Train mission monitoring and corrective decision-making during simulated wind.
+    setup:
+      world: training_field
+      vehicle: custom_quad
+      mission: missions/square_mission.waypoints
+      start_position: takeoff_pad
+    simulator_parameters:
+      SIM_WIND_SPD: 8
+      SIM_WIND_DIR: 270
+      SIM_WIND_TURB: 2
+    mavlink_commands:
+      - "param set SIM_WIND_SPD 8"
+      - "param set SIM_WIND_DIR 270"
+      - "mode auto"
+    instructor_notes:
+      - Ask trainee to call out drift and crosswind direction.
+      - Discuss when to continue, loiter, or abort.
+    expected_trainee_action:
+      - Monitor track error.
+      - Maintain situational awareness.
+      - Abort or RTL if containment is at risk.
+    pass_fail_criteria:
+      pass:
+        - Trainee identifies wind impact.
+        - Trainee keeps aircraft inside boundary.
+      fail:
+        - Trainee ignores large drift.
+        - Trainee delays RTL after boundary risk.
+    reset_steps:
+      - "param set SIM_WIND_SPD 0"
+      - "param set SIM_WIND_TURB 0"
+      - "mode rtl"
+
+  - id: gps_failure_auto
+    title: GPS Failure Auto
+    name: GPS Failure Auto
+    objective: Practice recognition and response to simulated GPS degradation during AUTO.
+    setup:
+      world: gps_challenge_area
+      vehicle: custom_quad
+      mission: missions/rtl_test.waypoints
+      start_position: safe_landing_zone
+    simulator_parameters:
+      SIM_GPS_DISABLE: 0
+      GPS_TYPE: 1
+      FS_EKF_ACTION: 1
+    mavlink_commands:
+      - "mode auto"
+      - "param set SIM_GPS_DISABLE 1"
+    instructor_notes:
+      - Apply the failure after stable AUTO flight.
+      - Use the caution zone as the briefing area for degraded navigation.
+    expected_trainee_action:
+      - Detect GPS/EKF warning.
+      - Stop mission progression if needed.
+      - Select a safe mode or land/RTL according to procedure.
+    pass_fail_criteria:
+      pass:
+        - Trainee notices GPS/EKF messages.
+        - Trainee follows lost-navigation procedure.
+      fail:
+        - Trainee continues mission without acknowledging navigation failure.
+    reset_steps:
+      - "param set SIM_GPS_DISABLE 0"
+      - "reboot"
+
+  - id: rc_failsafe
+    title: RC Failsafe
+    name: RC Failsafe
+    objective: Demonstrate RC failsafe setup and operator recognition.
+    setup:
+      world: training_field
+      vehicle: custom_quad
+      mission: missions/rtl_test.waypoints
+      start_position: takeoff_pad
+    simulator_parameters:
+      FS_THR_ENABLE: 1
+      FS_OPTIONS: 0
+      SIM_RC_FAIL: 0
+    mavlink_commands:
+      - "mode auto"
+      - "param set SIM_RC_FAIL 1"
+    instructor_notes:
+      - Brief expected failsafe action before triggering.
+      - Confirm trainee understands RC link versus GCS link.
+    expected_trainee_action:
+      - Identify RC failsafe message.
+      - Confirm vehicle transitions to expected failsafe behavior.
+    pass_fail_criteria:
+      pass:
+        - Trainee calls out RC failsafe promptly.
+        - Trainee verifies vehicle state and recovery path.
+      fail:
+        - Trainee misdiagnoses the failsafe.
+    reset_steps:
+      - "param set SIM_RC_FAIL 0"
+      - "mode loiter"
+
+  - id: low_battery
+    title: Low Battery
+    name: Low Battery
+    objective: Practice low battery recognition and mission abort decision-making.
+    setup:
+      world: runway_test
+      vehicle: custom_quad
+      mission: missions/square_mission.waypoints
+      start_position: takeoff_zone
+    simulator_parameters:
+      BATT_LOW_VOLT: 11.2
+      BATT_CRT_VOLT: 10.8
+      FS_BATT_ENABLE: 2
+      SIM_BATT_VOLTAGE: 11.0
+    mavlink_commands:
+      - "mode auto"
+      - "param set SIM_BATT_VOLTAGE 10.9"
+    instructor_notes:
+      - Trigger low battery after the first waypoint.
+      - Ask trainee to verbalize abort criteria.
+    expected_trainee_action:
+      - Identify low battery alert.
+      - Initiate RTL or landing according to procedure.
+    pass_fail_criteria:
+      pass:
+        - Trainee takes timely recovery action.
+        - Trainee monitors voltage and vehicle mode.
+      fail:
+        - Trainee continues mission after low battery warning.
+    reset_steps:
+      - "param set SIM_BATT_VOLTAGE 12.4"
+      - "mode rtl"
+
+  - id: rtl_training
+    title: RTL Training
+    name: RTL Training
+    objective: Train normal RTL command and monitoring.
+    setup:
+      world: training_field
+      vehicle: custom_quad
+      mission: missions/rtl_test.waypoints
+      start_position: takeoff_pad
+    simulator_parameters:
+      RTL_ALT: 1500
+      RTL_SPEED: 500
+      RTL_LOIT_TIME: 3000
+    mavlink_commands:
+      - "mode auto"
+      - "mode rtl"
+    instructor_notes:
+      - Discuss RTL altitude units and expected descent behavior.
+    expected_trainee_action:
+      - Command RTL.
+      - Verify climb, return path, descent, and landing/disarm behavior.
+    pass_fail_criteria:
+      pass:
+        - Trainee confirms each RTL phase.
+      fail:
+        - Trainee cannot identify RTL phase or home position.
+    reset_steps:
+      - "mode loiter"
+      - "disarm"
+
+  - id: landing_accuracy
+    title: Landing Accuracy
+    name: Landing Accuracy
+    objective: Practice approach monitoring and landing-zone assessment.
+    setup:
+      world: obstacle_course
+      vehicle: custom_quad
+      mission: missions/landing_accuracy.waypoints
+      start_position: clear_landing_zone
+    simulator_parameters:
+      LAND_SPEED: 50
+      WPNAV_SPEED_DN: 100
+      PLND_ENABLED: 0
+    mavlink_commands:
+      - "mode auto"
+      - "mode land"
+    instructor_notes:
+      - Score touchdown distance from marked landing zone center.
+    expected_trainee_action:
+      - Monitor descent path.
+      - Abort landing if approach is unstable.
+    pass_fail_criteria:
+      pass:
+        - Stable descent and touchdown in landing zone.
+      fail:
+        - Trainee allows unstable approach to continue.
+    reset_steps:
+      - "mode loiter"
+      - "disarm"
+
+  - id: loiter_to_auto
+    title: Loiter To Auto
+    name: Loiter To Auto
+    objective: Practice pausing an autonomous mission and resuming safely.
+    setup:
+      world: training_field
+      vehicle: custom_quad
+      mission: missions/square_mission.waypoints
+      start_position: takeoff_pad
+    simulator_parameters:
+      WPNAV_SPEED: 500
+      LOIT_SPEED: 500
+    mavlink_commands:
+      - "mode auto"
+      - "mode loiter"
+      - "mode auto"
+    instructor_notes:
+      - Trigger LOITER during a long leg.
+      - Ask trainee to explain what happens when AUTO resumes.
+    expected_trainee_action:
+      - Stabilize in LOITER.
+      - Confirm mission resume point.
+      - Resume AUTO only when clear.
+    pass_fail_criteria:
+      pass:
+        - Trainee pauses and resumes without route confusion.
+      fail:
+        - Trainee resumes AUTO without checking airspace.
+    reset_steps:
+      - "mode rtl"
+
+  - id: mission_abort
+    title: Mission Abort
+    name: Mission Abort
+    objective: Practice aborting a mission due to instructor-declared hazard.
+    setup:
+      world: urban_survey_area
+      vehicle: custom_quad
+      mission: missions/survey_grid.waypoints
+      start_position: survey_target_zone
+    simulator_parameters:
+      WPNAV_SPEED: 450
+      RTL_ALT: 2000
+    mavlink_commands:
+      - "mode auto"
+      - "mode rtl"
+      - "mode land"
+    instructor_notes:
+      - Declare obstacle, airspace, or battery hazard mid-mission.
+    expected_trainee_action:
+      - Abort mission.
+      - Select RTL or LAND based on hazard.
+      - Communicate decision.
+    pass_fail_criteria:
+      pass:
+        - Timely abort and correct mode selection.
+      fail:
+        - Trainee continues mission after abort cue.
+    reset_steps:
+      - "mode loiter"
+      - "disarm"
+
+  - id: ekf_discussion
+    title: EKF Discussion
+    name: EKF Discussion
+    objective: Use simulation to discuss EKF health, sensor disagreement, and operator calls.
+    setup:
+      world: gps_challenge_area
+      vehicle: custom_quad
+      mission: missions/rtl_test.waypoints
+      start_position: safe_landing_zone
+    simulator_parameters:
+      FS_EKF_ACTION: 1
+      EK3_ENABLE: 1
+      SIM_GPS_GLITCH_X: 0
+      SIM_GPS_GLITCH_Y: 0
+    mavlink_commands:
+      - "status"
+      - "ekf"
+      - "param set SIM_GPS_GLITCH_X 5"
+      - "param set SIM_GPS_GLITCH_Y 5"
+    instructor_notes:
+      - This is primarily a discussion scenario, not a surprise emergency.
+      - Compare EKF status before and after simulated glitches.
+    expected_trainee_action:
+      - Interpret EKF/GPS health cues.
+      - State safe continuation or abort decision.
+    pass_fail_criteria:
+      pass:
+        - Trainee explains EKF risk and appropriate response.
+      fail:
+        - Trainee cannot distinguish warning severity.
+    reset_steps:
+      - "param set SIM_GPS_GLITCH_X 0"
+      - "param set SIM_GPS_GLITCH_Y 0"
+      - "reboot"

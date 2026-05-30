@@ -1,0 +1,101 @@
+<?xml version="1.0"?>
+<sdf version="1.10">
+  <world name="training_field">
+    <gravity>0 0 -9.80665</gravity>
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <scene>
+      <ambient>0.55 0.55 0.55 1</ambient>
+      <background>0.78 0.84 0.9 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <include>
+      <uri>model://sun</uri>
+    </include>
+
+    <light name="training_key_light" type="directional">
+      <pose>0 0 10 0.6 0.2 0.4</pose>
+      <diffuse>0.9 0.86 0.78 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.45 0.35 -0.82</direction>
+    </light>
+
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+
+    <include>
+      <name>custom_quad</name>
+      <uri>model://custom_quad</uri>
+      <pose>0 0 0.25 0 0 0</pose>
+    </include>
+
+    <model name="takeoff_pad">
+      <static>true</static>
+      <link name="pad">
+        <pose>0 0 0.011 0 0 0</pose>
+        <visual name="visual">
+          <geometry><box><size>2.0 2.0 0.02</size></box></geometry>
+          <material><ambient>0.08 0.32 0.18 1</ambient><diffuse>0.08 0.32 0.18 1</diffuse></material>
+        </visual>
+        <collision name="collision"><geometry><box><size>2.0 2.0 0.02</size></box></geometry></collision>
+      </link>
+    </model>
+
+    <model name="landing_pad">
+      <static>true</static>
+      <pose>8 6 0 0 0 0</pose>
+      <link name="pad">
+        <visual name="visual">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry><cylinder><radius>1.2</radius><length>0.024</length></cylinder></geometry>
+          <material><ambient>0.18 0.25 0.55 1</ambient><diffuse>0.18 0.25 0.55 1</diffuse></material>
+        </visual>
+        <collision name="collision">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry><cylinder><radius>1.2</radius><length>0.024</length></cylinder></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <model name="waypoint_marker_poles">
+      <static>true</static>
+      <link name="markers">
+        <visual name="wp1"><pose>3 2 0.75 0 0 0</pose><geometry><cylinder><radius>0.05</radius><length>1.5</length></cylinder></geometry><material><ambient>0.95 0.75 0.15 1</ambient><diffuse>0.95 0.75 0.15 1</diffuse></material></visual>
+        <collision name="wp1_collision"><pose>3 2 0.75 0 0 0</pose><geometry><cylinder><radius>0.05</radius><length>1.5</length></cylinder></geometry></collision>
+        <visual name="wp2"><pose>6 -3 0.75 0 0 0</pose><geometry><cylinder><radius>0.05</radius><length>1.5</length></cylinder></geometry><material><ambient>0.95 0.75 0.15 1</ambient><diffuse>0.95 0.75 0.15 1</diffuse></material></visual>
+        <collision name="wp2_collision"><pose>6 -3 0.75 0 0 0</pose><geometry><cylinder><radius>0.05</radius><length>1.5</length></cylinder></geometry></collision>
+        <visual name="wp3"><pose>-4 5 0.75 0 0 0</pose><geometry><cylinder><radius>0.05</radius><length>1.5</length></cylinder></geometry><material><ambient>0.95 0.75 0.15 1</ambient><diffuse>0.95 0.75 0.15 1</diffuse></material></visual>
+        <collision name="wp3_collision"><pose>-4 5 0.75 0 0 0</pose><geometry><cylinder><radius>0.05</radius><length>1.5</length></cylinder></geometry></collision>
+      </link>
+    </model>
+
+    <model name="boundary_fence">
+      <static>true</static>
+      <link name="fence">
+        <visual name="north"><pose>0 10 0.5 0 0 0</pose><geometry><box><size>22 0.08 1.0</size></box></geometry><material><ambient>0.35 0.35 0.35 1</ambient><diffuse>0.35 0.35 0.35 1</diffuse></material></visual>
+        <collision name="north_collision"><pose>0 10 0.5 0 0 0</pose><geometry><box><size>22 0.08 1.0</size></box></geometry></collision>
+        <visual name="south"><pose>0 -10 0.5 0 0 0</pose><geometry><box><size>22 0.08 1.0</size></box></geometry><material><ambient>0.35 0.35 0.35 1</ambient><diffuse>0.35 0.35 0.35 1</diffuse></material></visual>
+        <collision name="south_collision"><pose>0 -10 0.5 0 0 0</pose><geometry><box><size>22 0.08 1.0</size></box></geometry></collision>
+        <visual name="east"><pose>11 0 0.5 0 0 0</pose><geometry><box><size>0.08 20 1.0</size></box></geometry><material><ambient>0.35 0.35 0.35 1</ambient><diffuse>0.35 0.35 0.35 1</diffuse></material></visual>
+        <collision name="east_collision"><pose>11 0 0.5 0 0 0</pose><geometry><box><size>0.08 20 1.0</size></box></geometry></collision>
+        <visual name="west"><pose>-11 0 0.5 0 0 0</pose><geometry><box><size>0.08 20 1.0</size></box></geometry><material><ambient>0.35 0.35 0.35 1</ambient><diffuse>0.35 0.35 0.35 1</diffuse></material></visual>
+        <collision name="west_collision"><pose>-11 0 0.5 0 0 0</pose><geometry><box><size>0.08 20 1.0</size></box></geometry></collision>
+      </link>
+    </model>
+
+    <model name="instructor_observation_area">
+      <static>true</static>
+      <pose>-7 -7 0 0 0 0</pose>
+      <link name="area">
+        <visual name="deck"><pose>0 0 0.04 0 0 0</pose><geometry><box><size>3 2 0.08</size></box></geometry><material><ambient>0.45 0.38 0.28 1</ambient><diffuse>0.45 0.38 0.28 1</diffuse></material></visual>
+        <collision name="deck_collision"><pose>0 0 0.04 0 0 0</pose><geometry><box><size>3 2 0.08</size></box></geometry></collision>
+        <visual name="shade"><pose>0 0 1.6 0 0 0</pose><geometry><box><size>3.2 2.2 0.08</size></box></geometry><material><ambient>0.25 0.25 0.25 1</ambient><diffuse>0.25 0.25 0.25 1</diffuse></material></visual>
+      </link>
+    </model>
+  </world>
+</sdf>
